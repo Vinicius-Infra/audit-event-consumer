@@ -1,12 +1,16 @@
 package com.demo.microservices.service;
 
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import com.demo.microservices.model.AuditLog;
 import com.demo.microservices.repository.AuditLogRepository;
 
 @Service
 public class AuditLogService {
+
+    private static final Logger log = LoggerFactory.getLogger(AuditLogService.class);
 
     private final AuditLogRepository repository;
 
@@ -23,9 +27,10 @@ public class AuditLogService {
             .orElseThrow(() -> new RuntimeException("Log de auditoria não encontrado com id " + id));
     }
 
-    public AuditLog save(AuditLog log) {
-        AuditLog saved = repository.save(log);
-        System.out.println(">>> Log de Auditoria registrado: " + saved);
+    public AuditLog save(AuditLog auditLog) {
+        AuditLog saved = repository.save(auditLog);
+        log.info("Log de auditoria registrado: id={}, userId={}, operation={}",
+                saved.getId(), saved.getUserId(), saved.getOperation());
         return saved;
     }
 }
