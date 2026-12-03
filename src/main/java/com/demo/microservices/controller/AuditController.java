@@ -1,7 +1,7 @@
 package com.demo.microservices.controller;
 
 import com.demo.microservices.model.AuditLog;
-import com.demo.microservices.repository.AuditLogRepository;
+import com.demo.microservices.service.AuditLogService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
@@ -14,22 +14,28 @@ import java.util.List;
 @Tag(name = "Audit API", description = "Recebe e armazena logs de outros microserviços")
 public class AuditController {
 
-    private final AuditLogRepository repository;
+    private final AuditLogService auditLogService;
 
-    public AuditController(AuditLogRepository repository) {
-        this.repository = repository;
+    public AuditController(AuditLogService auditLogService) {
+        this.auditLogService = auditLogService;
     }
 
     @PostMapping("/log")
     @Operation(summary = "Registra um novo evento de auditoria")
-    public AuditLog createLog(@RequestBody AuditLog log) {
-        log.setTimestamp(LocalDateTime.now());
-        return repository.save(log);
+    public AuditLog createLog(@RequestBody AuditLog auditLog) {
+        auditLog.setTimestamp(LocalDateTime.now());
+        return auditLogService.save(auditLog);
     }
 
     @GetMapping
     @Operation(summary = "Lista todos os logs registrados")
     public List<AuditLog> getAllLogs() {
-        return repository.findAll();
+        return auditLogService.findAll();
+    }
+
+    @GetMapping("/{id}")
+    @Operation(summary = "Busca um log de auditoria pelo ID")
+    public AuditLog getLogById(@PathVariable Long id) {
+        return auditLogService.findById(id);
     }
 }
