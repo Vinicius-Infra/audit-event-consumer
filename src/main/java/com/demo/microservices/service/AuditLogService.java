@@ -4,6 +4,7 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import com.demo.microservices.exception.AuditLogNotFoundException;
 import com.demo.microservices.model.AuditLog;
 import com.demo.microservices.repository.AuditLogRepository;
 
@@ -24,7 +25,7 @@ public class AuditLogService {
     
     public AuditLog findById(Long id) {
         return repository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Log de auditoria não encontrado com id " + id));
+            .orElseThrow(() -> new AuditLogNotFoundException(id));
     }
 
     public AuditLog save(AuditLog auditLog) {
