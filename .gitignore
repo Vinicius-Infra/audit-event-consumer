@@ -9,6 +9,7 @@ release.properties
 # Eclipse / STS
 .classpath
 .project
+.factorypath
 .settings/
 bin/
 
